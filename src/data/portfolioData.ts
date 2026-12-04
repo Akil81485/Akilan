@@ -1,0 +1,306 @@
+export type SectionId = 'About' | 'Work' | 'Projects' | 'Skills' | 'Contact' | 'Social Media';
+
+export interface SocialLink {
+  id: string;
+  name: string;
+  subtitle: string;
+  note?: string;
+  url: string;
+  iconKey: 'linkedin' | 'github' | 'instagram' | 'x' | 'reddit' | 'discord' | 'steam';
+}
+
+export interface ProjectItem {
+  id: string;
+  name: string;
+  tagline: string;
+  overview: string;
+  problemStatement: string;
+  solution: string;
+  technologies: string[];
+  roleAndContribution: string;
+  architectureSteps: { label: string; detail: string }[];
+  repoUrl?: string;
+  demoUrl?: string;
+  screenshotsStatus: string;
+  challengesAndOutcomes?: string;
+}
+
+export interface SkillCategory {
+  id: string;
+  title: string;
+  items: { name: string; context: string; verified: boolean }[];
+}
+
+export interface WorkEntry {
+  organization: string;
+  role: string;
+  employmentType: string;
+  duration: string;
+  responsibilities: string[];
+  technologies: string[];
+  contributions: string[];
+  isPendingTemplate?: boolean;
+}
+
+export const PROFILE = {
+  name: 'Akilan K.',
+  firstName: 'Akilan',
+  lastInitial: 'K.',
+  headline: 'Cloud & DevOps Engineer | AI/ML Engineer',
+  greeting: "Hello, I'm",
+  intro:
+    'Computer Science graduate interested in software development, AI/ML, cloud technologies and cybersecurity. Building practical applications and exploring scalable systems.',
+  education: [
+    {
+      degree: 'Computer Science Graduate',
+      institution: 'Institution details pending — ready to be added',
+      period: 'Graduation details pending',
+    },
+  ],
+  careerInterests: [
+    'Cloud Infrastructure & DevOps Engineering',
+    'AI & Machine Learning Systems',
+    'Scalable Backend & Application Architecture',
+    'Cybersecurity & Reliable Systems',
+  ],
+  technicalInterests: [
+    'Python-based AI/ML workflows and interactive tooling',
+    'Cloud-native deployments, automation, and containerization',
+    'Web backends with Flask and data-driven interfaces with Streamlit',
+    'Media processing and practical developer utilities',
+  ],
+  professionalGoals:
+    'Designing dependable, scalable cloud and AI/ML applications that solve real-world problems cleanly and reliably.',
+  email: null as string | null,
+  resumeUrl: null as string | null,
+};
+
+/**
+ * Exact verified social & external shortcut URLs from the specification.
+ * Do not modify URLs or invent additional profile links.
+ */
+export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    id: 'linkedin',
+    name: 'LinkedIn',
+    subtitle: 'Public professional profile',
+    url: 'https://www.linkedin.com/in/akilanofficial/',
+    iconKey: 'linkedin',
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    subtitle: 'Public code & repositories',
+    url: 'https://github.com/Akil81485',
+    iconKey: 'github',
+  },
+  {
+    id: 'instagram',
+    name: 'Instagram',
+    subtitle: 'Public social profile',
+    url: 'https://www.instagram.com/aki_l_an/',
+    iconKey: 'instagram',
+  },
+  {
+    id: 'x',
+    name: 'X (Twitter)',
+    subtitle: 'Public profile (@Akilan3official)',
+    url: 'https://x.com/Akilan3official',
+    iconKey: 'x',
+  },
+  {
+    id: 'reddit',
+    name: 'Reddit',
+    subtitle: 'Public profile (u/codex3ak)',
+    url: 'https://www.reddit.com/user/codex3ak/',
+    iconKey: 'reddit',
+  },
+  {
+    id: 'discord',
+    name: 'Discord',
+    subtitle: 'Personal Discord app (requires login)',
+    note: 'Login-dependent personal interface, not a public profile',
+    url: 'https://discord.com/channels/@me',
+    iconKey: 'discord',
+  },
+  {
+    id: 'steam',
+    name: 'Steam Store',
+    subtitle: 'General Steam Storefront',
+    note: 'General Steam Store link, not a verified personal profile',
+    url: 'https://store.steampowered.com/',
+    iconKey: 'steam',
+  },
+];
+
+export const WORK_ENTRIES: WorkEntry[] = [
+  {
+    organization: 'Pending — Add Verified Organization / Company Name',
+    role: 'Pending — Role / Internship Title',
+    employmentType: 'Full-time / Internship (to be specified)',
+    duration: 'Start Date – End Date (to be specified)',
+    responsibilities: [
+      'Verified employment history and internship responsibilities have not yet been supplied in the repository.',
+      'This structured entry is ready to display confirmed responsibilities without fabricating dates or employer claims.',
+    ],
+    technologies: ['Cloud & DevOps', 'AI/ML', 'Python'],
+    contributions: [
+      'Actual project and engineering contributions will appear here once verified details are provided.',
+    ],
+    isPendingTemplate: true,
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'youtube-audio-master',
+    name: 'YouTube Audio Master',
+    tagline: 'Flask · AAC / ALAC Audio Conversion',
+    overview:
+      'A Flask web application built for converting YouTube videos and playlists into high-quality AAC and ALAC audio formats.',
+    problemStatement:
+      'Downloading and converting individual YouTube videos or full playlists into lossless ALAC or clean AAC audio formats manually requires multi-step CLI workflows.',
+    solution:
+      'Implemented a Flask-backed interface that accepts YouTube video or playlist URLs and orchestrates conversion into AAC and ALAC audio outputs.',
+    technologies: ['Python', 'Flask', 'AAC', 'ALAC'],
+    roleAndContribution:
+      'Application development using Flask and Python for handling media conversion requests (additional granular role details pending).',
+    architectureSteps: [
+      { label: 'Web Client', detail: 'Video / Playlist URL + Format (AAC / ALAC)' },
+      { label: 'Flask Server', detail: 'Request validation & job orchestration' },
+      { label: 'Audio Pipeline', detail: 'Stream extraction & AAC / ALAC encoding' },
+      { label: 'Output File', detail: 'Downloadable audio track / archive' },
+    ],
+    screenshotsStatus: 'Project screenshots pending — ready to be placed in assets.',
+  },
+  {
+    id: 'ats-skill-gap-analyzer',
+    name: 'ATS – Job Skill Gap Analyzer',
+    tagline: 'Python · Streamlit',
+    overview:
+      'A Python and Streamlit application that analyses job requirements and highlights skill gaps against candidate qualifications.',
+    problemStatement:
+      'Job seekers often struggle to see which required technical competencies are missing or underrepresented when matching their profile to a target job description.',
+    solution:
+      'Built an interactive Streamlit application in Python that parses job requirements and surfaces missing skills and alignment gaps clearly.',
+    technologies: ['Python', 'Streamlit'],
+    roleAndContribution:
+      'Developed the Python analysis logic and interactive Streamlit user interface (detailed metrics and repository link pending).',
+    architectureSteps: [
+      { label: 'User Input', detail: 'Resume text & target job description' },
+      { label: 'Python Analyzer', detail: 'Requirement extraction & skill matching' },
+      { label: 'Gap Engine', detail: 'Matched vs. missing competency comparison' },
+      { label: 'Streamlit UI', detail: 'Interactive skill gap breakdown' },
+    ],
+    screenshotsStatus: 'Project screenshots pending — ready to be placed in assets.',
+  },
+  {
+    id: 'ai-clinical-experience-transfer-agent',
+    name: 'AI Clinical Experience Transfer Agent',
+    tagline: 'AI Project Concept',
+    overview:
+      'An AI project focused on preserving and transferring clinical expertise across practitioners and workflows.',
+    problemStatement:
+      'Valuable tacit clinical experience and case reasoning are often siloed with individual practitioners and difficult to structure for knowledge transfer.',
+    solution:
+      'Designed an AI agent workflow oriented around capturing, structuring, and transferring clinical domain expertise safely.',
+    technologies: ['Python', 'AI / ML'],
+    roleAndContribution:
+      'Conceptualization and AI workflow design (implemented architecture details, screenshots, and repository link pending).',
+    architectureSteps: [
+      { label: 'Clinical Knowledge', detail: 'Domain insights & practitioner patterns' },
+      { label: 'AI Agent Core', detail: 'Knowledge structuring & context retrieval' },
+      { label: 'Transfer Interface', detail: 'Actionable clinical guidance output' },
+    ],
+    screenshotsStatus: 'Project screenshots pending — ready to be placed in assets.',
+  },
+  {
+    id: 'hrk',
+    name: 'HRK',
+    tagline: 'Software Project',
+    overview:
+      'Software project listed in Akilan K.’s portfolio repository.',
+    problemStatement:
+      'Project problem statement pending — ready to be supplied.',
+    solution:
+      'Software implementation details, architecture, and source link are awaiting verification from the author.',
+    technologies: ['Software Engineering'],
+    roleAndContribution:
+      'Author / Developer (specific responsibilities and stack details pending).',
+    architectureSteps: [
+      { label: 'HRK Module', detail: 'Core software workflow (details pending)' },
+      { label: 'Output', detail: 'Verified outcomes pending documentation' },
+    ],
+    screenshotsStatus: 'Project screenshots pending — ready to be placed in assets.',
+  },
+];
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id: 'programming',
+    title: 'Programming Languages',
+    items: [
+      { name: 'Python', context: 'Applied in YouTube Audio Master & ATS Analyzer', verified: true },
+      { name: 'Additional languages', context: 'Pending confirmation (e.g., JS/TS, Bash, SQL)', verified: false },
+    ],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend Development',
+    items: [
+      { name: 'Streamlit', context: 'Interactive web UI for ATS – Job Skill Gap Analyzer', verified: true },
+      { name: 'HTML & CSS', context: 'Web interface structure & styling', verified: true },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend Development',
+    items: [
+      { name: 'Flask', context: 'Backend web service for YouTube Audio Master', verified: true },
+    ],
+  },
+  {
+    id: 'databases',
+    title: 'Databases',
+    items: [
+      { name: 'SQL / NoSQL Stack', context: 'Confirmed database engines pending specification', verified: false },
+    ],
+  },
+  {
+    id: 'cloud',
+    title: 'Cloud Platforms',
+    items: [
+      { name: 'Cloud Technologies', context: 'Core focus area (specific providers pending)', verified: true },
+    ],
+  },
+  {
+    id: 'devops',
+    title: 'DevOps and Infrastructure',
+    items: [
+      { name: 'DevOps & Scalable Systems', context: 'Core engineering focus (CI/CD & container stack pending)', verified: true },
+    ],
+  },
+  {
+    id: 'aiml',
+    title: 'AI and Machine Learning',
+    items: [
+      { name: 'AI / ML Engineering', context: 'Applied in AI Clinical Experience Transfer Agent & ATS Analyzer', verified: true },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Development Tools',
+    items: [
+      { name: 'Git & GitHub', context: 'Source control & repository hosting (github.com/Akil81485)', verified: true },
+      { name: 'AAC / ALAC Audio Tooling', context: 'Media format processing in YouTube Audio Master', verified: true },
+    ],
+  },
+];
+
+export const PRIMARY_DESKTOP_SECTIONS: { id: Exclude<SectionId, 'Social Media'>; label: string }[] = [
+  { id: 'About', label: 'About' },
+  { id: 'Work', label: 'Work' },
+  { id: 'Projects', label: 'Projects' },
+  { id: 'Skills', label: 'Skills' },
+  { id: 'Contact', label: 'Contact' },
+];
