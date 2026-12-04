@@ -311,7 +311,7 @@ export const DesktopShell: React.FC = () => {
         {/* Right-side Actual Portrait of Akilan K. */}
         <div className="hero-portrait-wrap">
           <img
-            src="/Akilan/assets/Focused%20Laptop%20Workspace%20Portrait.png"
+            src={`${import.meta.env.BASE_URL}assets/Focused%20Laptop%20Workspace%20Portrait.png`}
             alt="Akilan K. working at his laptop"
             width={800}
             height={800}

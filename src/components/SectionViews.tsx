@@ -17,7 +17,7 @@ export const AboutView: React.FC = () => {
     <div className="section-doc">
       <div className="about-hero">
         <img
-          src="/assets/akilan-photo.webp"
+          src={`${import.meta.env.BASE_URL}assets/akilan-photo.webp`}
           alt="Akilan K. working at his laptop"
           width={144}
           height={144}

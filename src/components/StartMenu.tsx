@@ -106,7 +106,7 @@ export const StartMenu: React.FC = () => {
       <div className="start-footer">
         <div className="start-user">
           <img
-            src="/assets/akilan-photo.webp"
+            src={`${import.meta.env.BASE_URL}assets/akilan-photo.webp`}
             alt={PROFILE.name}
             width={28}
             height={28}
