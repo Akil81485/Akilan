@@ -2439,3 +2439,108 @@ a {
     font-size: 11.5px;
   }
 }
+
+
+/* Professional experience timeline */
+.work-view {
+  gap: 14px;
+}
+.work-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 2px;
+}
+.work-timeline-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+}
+.work-timeline-rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.work-timeline-rail::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  bottom: -18px;
+  width: 1px;
+  background: #dbe3ec;
+}
+.work-timeline-card:last-child .work-timeline-rail::before {
+  display: none;
+}
+.work-timeline-rail span {
+  position: relative;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  margin-top: 10px;
+  border: 2px solid #64748b;
+  border-radius: 50%;
+  background: #fff;
+}
+.work-timeline-content {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #fff;
+}
+.work-company-name {
+  margin-bottom: 9px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.work-timeline-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.work-timeline-heading h4 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.work-timeline-heading p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 12px;
+}
+.work-type-chip {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  color: #475569;
+  background: #f8fafc;
+  font-size: 10.5px;
+  font-weight: 650;
+}
+.work-responsibilities {
+  margin-top: 11px;
+}
+.work-contribution {
+  margin: 10px 0 0 !important;
+  color: #475569 !important;
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
+.work-timeline-content .tech-badges {
+  margin-top: 11px;
+}
+@media (max-width: 560px) {
+  .work-timeline-heading {
+    flex-direction: column;
+    gap: 7px;
+  }
+}
