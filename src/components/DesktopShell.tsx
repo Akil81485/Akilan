@@ -114,6 +114,12 @@ export const DesktopShell: React.FC = () => {
   return (
     <div className="desktop-shell" data-accent={wallpaperAccent} onClick={() => { setContextMenu(null); setCtxSubmenu(null); closeTransientMenus(); }} onContextMenu={(e) => { e.preventDefault(); closeTransientMenus(); setCtxSubmenu(null); setContextMenu({ x: Math.min(e.clientX, window.innerWidth - 240), y: Math.min(e.clientY, window.innerHeight - 290) }); }}>
       <div className="desktop-wallpaper-glow" aria-hidden="true" />
+        <div className="desktop-wallpaper-rings" aria-hidden="true">
+          <span className="desktop-ring desktop-ring-1" />
+          <span className="desktop-ring desktop-ring-2" />
+          <span className="desktop-ring desktop-ring-3" />
+          <span className="desktop-ring desktop-ring-4" />
+        </div>
       <div className="desktop-portrait-stage" aria-hidden="true"><img src="./assets/akilan-cutout.webp" alt="Akilan K." className="desktop-portrait-img" /></div>
       {showDesktopIcons && (
         <div className={`desktop-icons-grid is-${iconSize}`} role="grid" aria-label="Desktop Shortcuts">
