@@ -81,61 +81,46 @@ export const AboutView: React.FC = () => {
 
 export const WorkView: React.FC = () => {
   return (
-    <div className="section-doc">
+    <div className="section-doc work-view">
       <div className="section-header-bar">
         <div>
-          <h3 className="doc-title">Work &amp; Internship Experience</h3>
-          <p className="doc-muted">
-            Experience timeline aligned with the roles and dates shown on LinkedIn.
-          </p>
+          <h3 className="doc-title">Professional Experience</h3>
+          <p className="doc-muted">Role progression, responsibilities and engineering focus.</p>
         </div>
       </div>
 
-      <div className="stack-list">
-        {WORK_ENTRIES.map((entry, idx) => (
-          <article key={idx} className={`work-card ${entry.isPendingTemplate ? 'is-pending' : ''}`}>
-            <div className="work-card-top">
-              <div>
-                <div className="work-org-row">
-                  <FolderIcon variant="work" size={24} />
-                  <h4>{entry.organization}</h4>
+      <div className="work-timeline">
+        {WORK_ENTRIES.map((entry, index) => {
+          const showOrganization = index === 0 || WORK_ENTRIES[index - 1].organization !== entry.organization;
+          return (
+            <article key={`${entry.organization}-${entry.role}-${entry.duration}`} className="work-timeline-card">
+              <div className="work-timeline-rail" aria-hidden="true"><span /></div>
+              <div className="work-timeline-content">
+                {showOrganization && <div className="work-company-name">{entry.organization}</div>}
+                <div className="work-timeline-heading">
+                  <div>
+                    <h4>{entry.role}</h4>
+                    <p>{entry.duration}</p>
+                  </div>
+                  <span className="work-type-chip">{entry.employmentType}</span>
                 </div>
-                <p className="work-role">{entry.role}</p>
-              </div>
-              <div className="work-meta-right">
-                <span className="meta-chip">{entry.employmentType}</span>
-                <span className="meta-chip">{entry.duration}</span>
-              </div>
-            </div>
-
-            <div className="work-cols">
-              <div>
-                <h5>Responsibilities</h5>
-                <ul className="clean-list">
-                  {entry.responsibilities.map((r, i) => (
-                    <li key={i}>{r}</li>
+                <ul className="clean-list work-responsibilities">
+                  {entry.responsibilities.map((responsibility) => (
+                    <li key={responsibility}>{responsibility}</li>
                   ))}
                 </ul>
-              </div>
-              <div>
-                <h5>Actual Contributions</h5>
-                <ul className="clean-list">
-                  {entry.contributions.map((c, i) => (
-                    <li key={i}>{c}</li>
+                {entry.contributions.length > 0 && (
+                  <p className="work-contribution">{entry.contributions.join(' ')}</p>
+                )}
+                <div className="tech-badges">
+                  {entry.technologies.map((technology) => (
+                    <span key={technology} className="tech-badge">{technology}</span>
                   ))}
-                </ul>
+                </div>
               </div>
-            </div>
-
-            <div className="tech-badges">
-              {entry.technologies.map((tech) => (
-                <span key={tech} className="tech-badge">
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </div>
   );
