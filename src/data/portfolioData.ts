@@ -46,15 +46,20 @@ export const PROFILE = {
   name: 'Akilan K.',
   firstName: 'Akilan',
   lastInitial: 'K.',
-  headline: 'Cloud & DevOps Engineer | AI/ML Engineer',
+  headline: 'Cloud Data & AI Security Architect',
   greeting: "Hello, I'm",
   intro:
-    'Computer Science graduate interested in software development, AI/ML, cloud technologies and cybersecurity. Building practical applications and exploring scalable systems.',
+    'Computer Science graduate building practical software across cloud, data, AI/ML, automation and security. Interested in dependable systems, secure application design and translating technical ideas into useful products.',
   education: [
     {
-      degree: 'Computer Science Graduate',
-      institution: 'Institution details pending — ready to be added',
-      period: 'Graduation details pending',
+      degree: 'B.E. — Computer Science and Engineering',
+      institution: 'Madras Institute of Technology, Anna University',
+      period: '2022 – 2025',
+    },
+    {
+      degree: 'Diploma — Petrochemical Engineering',
+      institution: 'Nandha Polytechnic College',
+      period: '2020 – 2022',
     },
   ],
   careerInterests: [
@@ -70,7 +75,7 @@ export const PROFILE = {
     'Media processing and practical developer utilities',
   ],
   professionalGoals:
-    'Designing dependable, scalable cloud and AI/ML applications that solve real-world problems cleanly and reliably.',
+    'Designing secure, dependable and scalable systems that bring together cloud infrastructure, data engineering and applied AI.',
   email: null as string | null,
   resumeUrl: null as string | null,
 };
@@ -135,19 +140,18 @@ export const SOCIAL_LINKS: SocialLink[] = [
 
 export const WORK_ENTRIES: WorkEntry[] = [
   {
-    organization: 'Pending — Add Verified Organization / Company Name',
-    role: 'Pending — Role / Internship Title',
-    employmentType: 'Full-time / Internship (to be specified)',
-    duration: 'Start Date – End Date (to be specified)',
+    organization: 'Smrikaam Technologies LLP',
+    role: 'AI & ML Associate',
+    employmentType: 'Full-time',
+    duration: 'Jul 2026 – Present',
     responsibilities: [
-      'Verified employment history and internship responsibilities have not yet been supplied in the repository.',
-      'This structured entry is ready to display confirmed responsibilities without fabricating dates or employer claims.',
+      'Contribute to AI/ML and software application development within a startup engineering environment.',
+      'Work across implementation stages, including requirements understanding, development, testing and deployment support.',
     ],
-    technologies: ['Cloud & DevOps', 'AI/ML', 'Python'],
+    technologies: ['Python', 'AI / ML', 'Web Development', 'Automation'],
     contributions: [
-      'Actual project and engineering contributions will appear here once verified details are provided.',
+      'End-to-end engineering contributions are represented through the projects and technical work documented in this portfolio.',
     ],
-    isPendingTemplate: true,
   },
 ];
 
