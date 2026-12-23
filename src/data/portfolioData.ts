@@ -21,6 +21,7 @@ export interface ProjectItem {
   roleAndContribution: string;
   architectureSteps: { label: string; detail: string }[];
   repoUrl?: string;
+  relatedRepoUrls?: { label: string; url: string }[];
   demoUrl?: string;
   screenshotsStatus: string;
   challengesAndOutcomes?: string;
@@ -189,6 +190,7 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Streamlit UI', detail: 'Review retrieved experience and context' },
     ],
     repoUrl: 'https://github.com/Akil81485/AI-Clinical-Experience-Transfer-Agent',
+    relatedRepoUrls: [{ label: 'Research Phases & Technical Documents', url: 'https://github.com/Akil81485/AI_Phase1' }],
     screenshotsStatus: 'Application and pipeline source are present in the public repository; portfolio-specific screenshots can be added later.',
     challengesAndOutcomes: 'The repository documents semantic case retrieval and similarity ranking. This is a knowledge-support prototype, not a clinically validated diagnostic or treatment system.',
   },
@@ -586,6 +588,48 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+  {
+    id: 'medifin-connect',
+    name: 'MediFin Connect — Health & Financial Access Platform',
+    tagline: 'Hackathon Concept · Telemedicine · Identity · Network APIs',
+    category: 'Hackathon / HealthTech',
+    overview: 'A hackathon concept for connecting rural communities with telemedicine and financial-aid workflows through verified identity and reliable connectivity.',
+    problemStatement: 'Rural communities can face fragmented access to healthcare and financial assistance, alongside challenges in identity verification and connectivity.',
+    solution: 'The repository describes a proposed integrated platform combining telemedicine, identity verification, financial-aid transparency and Nokia Network-as-Code connectivity APIs.',
+    technologies: ['Telemedicine', 'Identity Verification', 'Network APIs', 'HealthTech', 'FinTech'],
+    roleAndContribution: 'The public repository currently provides a short concept summary. Detailed implementation ownership, architecture and evaluation evidence are not documented, so this entry is labelled as a hackathon concept.',
+    architectureSteps: [
+      { label: 'Community Access', detail: 'Rural user entry point' },
+      { label: 'Identity Layer', detail: 'Verified user identity concept' },
+      { label: 'Connectivity APIs', detail: 'Nokia Network-as-Code integration concept' },
+      { label: 'Health Services', detail: 'Telemedicine access workflow' },
+      { label: 'Financial Aid', detail: 'Transparent assistance workflow' },
+    ],
+    repoUrl: 'https://github.com/Akil81485/MariaDB-Python-Hackathon',
+    screenshotsStatus: 'The public repository currently contains a concise README summary; implementation screenshots and detailed technical documentation are not yet available.',
+    challengesAndOutcomes: 'Presented as a concept summary only. No deployed platform, user impact or measurable outcome is claimed.',
+  },
+  {
+    id: 'security-learning-resources',
+    name: 'Practical Social Engineering — Security Resource Collection',
+    tagline: 'Security Awareness · Email Security · APIs · Tools',
+    category: 'Security Research Resources',
+    overview: 'A public collection of reference files, setup notes and tools associated with practical social-engineering topics, including email security and related APIs.',
+    problemStatement: 'Security practitioners benefit from organized references for understanding social-engineering techniques, defensive controls and supporting tools.',
+    solution: 'The repository groups learning resources and setup documentation into folders covering APIs, email security, tools and VPS / GoPhish setup.',
+    technologies: ['Email Security', 'APIs', 'GoPhish', 'Security Tooling', 'Documentation'],
+    roleAndContribution: 'Maintains a public learning and reference repository. The README attributes the associated material to the Practical Social Engineering book by Joe Gray and No Starch Press; this portfolio does not claim authorship of those materials.',
+    architectureSteps: [
+      { label: 'Reference Material', detail: 'Book-associated resources and notes' },
+      { label: 'Email Security', detail: 'Email security reference folder' },
+      { label: 'APIs', detail: 'API-related examples and resources' },
+      { label: 'Tools', detail: 'Supporting security tools' },
+      { label: 'Lab Setup', detail: 'GoPhish and VPS setup documentation' },
+    ],
+    repoUrl: 'https://github.com/Akil81485/Practical-Social-Engineering',
+    screenshotsStatus: 'Repository contains categorized folders and setup documentation.',
+    challengesAndOutcomes: 'A resource collection, not a standalone product or independently authored security framework.',
+  },
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'programming',
