@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useWindowManager } from '../context/WindowManager';
-import { PRIMARY_DESKTOP_SECTIONS, PROFILE, PROJECTS } from '../data/portfolioData';
+import { PRIMARY_DESKTOP_SECTIONS, PROFILE, PROJECTS, SOCIAL_LINKS, SectionId } from '../data/portfolioData';
 import { BrowserAppView, VSCodeAppView } from './ExtraAppWindows';
 import { FileExplorerContent } from './FileExplorer';
 import { SearchOverlay } from './SearchOverlay';
@@ -14,7 +14,7 @@ import {
 } from './SectionViews';
 import { StartMenu } from './StartMenu';
 import { Taskbar } from './Taskbar';
-import { BrowserEdgeIcon, FolderIcon, VSCodeIcon } from './WinIcons';
+import { BrowserEdgeIcon, FolderIcon, SocialBrandIcon, ThisPCIcon, VSCodeIcon } from './WinIcons';
 import { WindowFrame } from './WindowFrame';
 
 export const DesktopShell: React.FC = () => {
@@ -31,6 +31,34 @@ export const DesktopShell: React.FC = () => {
   } = useWindowManager();
 
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
+  const [selectedShortcutId, setSelectedShortcutId] = useState<string | null>(null);
+
+  const desktopShortcuts = [
+    {
+      id: 'this-pc',
+      label: 'This PC',
+      icon: <ThisPCIcon size={42} />,
+      open: () => openAppWindow('explorer'),
+    },
+    ...PRIMARY_DESKTOP_SECTIONS.map((section) => ({
+      id: section.id.toLowerCase(),
+      label: section.label,
+      section: section.id as SectionId,
+      icon: (
+        <FolderIcon
+          variant={section.id.toLowerCase() as 'about' | 'work' | 'projects' | 'skills' | 'contact'}
+          size={42}
+        />
+      ),
+      open: () => openSection(section.id as SectionId),
+    })),
+    ...SOCIAL_LINKS.filter((link) => link.id === 'github' || link.id === 'linkedin').map((link) => ({
+      id: link.id,
+      label: link.name,
+      icon: <SocialBrandIcon brand={link.iconKey} size={40} />,
+      open: () => window.open(link.url, '_blank', 'noopener,noreferrer'),
+    })),
+  ];
 
   useEffect(() => {
     const closeCtx = () => setContextMenu(null);
@@ -160,37 +188,35 @@ export const DesktopShell: React.FC = () => {
 
       {/* Main Desktop Canvas */}
       <main className="win-desktop-stage" id="desktop-main">
-        {/* Top-left Hero Typography + Domain Tiles + Tagline */}
-        <section className="hero-column" aria-label="Introduction">
-          <header className="hero-intro">
-            <div className="hero-kicker">
-              <span className="hero-accent-bar" aria-hidden="true" />
-              <span>{PROFILE.greeting}</span>
-            </div>
-            <h1 className="hero-name">
-              {PROFILE.firstName} <span className="hero-accent-letter">{PROFILE.lastInitial}</span>
-            </h1>
-            <p className="hero-role">{PROFILE.headline}</p>
-            <span className="hero-role-underline" aria-hidden="true" />
-          </header>
-
-          <p className="hero-tagline">
-            <span className="tagline-code" aria-hidden="true">&lt;/&gt;</span>{' '}
-            <span>Building dependable cloud, data and AI systems with security in mind.</span>
-          </p>
-        </section>
-
-        {/* Right-side primary portrait */}
-        <div className="hero-portrait-wrap">
-          <img
-            src={`${import.meta.env.BASE_URL}assets/Focused%20Laptop%20Workspace%20Portrait.png`}
-            alt="Akilan K. working at his laptop"
-            width={800}
-            height={800}
-            fetchPriority="high"
-            decoding="async"
-            className="hero-portrait"
-          />
+        {/* Windows-style desktop shortcuts: single click selects, double click launches. */}
+        <div className="desktop-icon-column" aria-label="Desktop shortcuts">
+          {desktopShortcuts.map((shortcut) => (
+            <button
+              key={shortcut.id}
+              type="button"
+              className={`desktop-icon-btn ${selectedShortcutId === shortcut.id ? 'is-selected' : ''}`}
+              aria-label={`Open ${shortcut.label}`}
+              aria-pressed={selectedShortcutId === shortcut.id}
+              onClick={(e) => {
+                e.stopPropagation();
+                setSelectedShortcutId(shortcut.id);
+                if ('section' in shortcut && shortcut.section) setSelectedDesktopIcon(shortcut.section);
+              }}
+              onDoubleClick={(e) => {
+                e.stopPropagation();
+                shortcut.open();
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  shortcut.open();
+                }
+              }}
+            >
+              {shortcut.icon}
+              <span className="desktop-icon-label">{shortcut.label}</span>
+            </button>
+          ))}
         </div>
 
         {/* Open Windows Layer */}
