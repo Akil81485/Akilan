@@ -141,71 +141,87 @@ export const WorkView: React.FC = () => {
   );
 };
 
-export const ProjectsListView: React.FC<{ filterText?: string }> = ({ filterText = '' }) => {
+export const ProjectsListView: React.FC = () => {
   const { openProjectDetail } = useWindowManager();
-  const q = filterText.trim().toLowerCase();
-  const filtered = q
-    ? PROJECTS.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.tagline.toLowerCase().includes(q) ||
-          p.technologies.some((t) => t.toLowerCase().includes(q)) ||
-          p.category.toLowerCase().includes(q) ||
-          p.overview.toLowerCase().includes(q),
+  const [query, setQuery] = React.useState('');
+  const normalizedQuery = query.trim().toLowerCase();
+  const filtered = normalizedQuery
+    ? PROJECTS.filter((project) =>
+        [
+          project.name,
+          project.category,
+          project.tagline,
+          project.overview,
+          ...project.technologies,
+        ].join(' ').toLowerCase().includes(normalizedQuery),
       )
     : PROJECTS;
 
   return (
-    <div className="section-doc">
-      <div className="section-header-bar">
+    <div className="section-doc projects-view">
+      <div className="projects-heading">
         <div>
-          <h3 className="doc-title">Projects</h3>
-          <p className="doc-muted">A curated index of public GitHub projects. Open a folder to explore its problem, approach, architecture, stack and source code.</p>
+          <h3 className="doc-title">Project Library</h3>
+          <p className="doc-muted">Browse the work by project folder. Open any folder for its full brief, workflow, stack and source links.</p>
         </div>
+        <span className="projects-count">{filtered.length} of {PROJECTS.length}</span>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="empty-state">No projects match &ldquo;{filterText}&rdquo;.</div>
+        <div className="empty-state">No project folders match “{query}”.</div>
       ) : (
-        <div className="projects-grid">
-          {filtered.map((proj, index) => (
+        <div className="projects-grid projects-grid--folders">
+          {filtered.map((project) => (
             <button
-              key={proj.id}
+              key={project.id}
               type="button"
-              className="project-folder-card"
-              onClick={() => openProjectDetail(proj.id)}
+              className="project-folder-card project-folder-card--clean"
+              onClick={() => openProjectDetail(project.id)}
+              aria-label={`Open ${project.name} project details`}
             >
-              <div className="project-card-head">
-                <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
-                <FolderIcon variant="projects" size={38} />
-                <div className="project-card-titles">
-                  <strong className="project-card-name">{proj.name}</strong>
-                  <span className="project-card-tagline">{proj.tagline}</span>
-                </div>
-              </div>
-              <span className="project-category">{proj.category}</span>
-              <p className="project-card-desc">{proj.overview}</p>
-              <div className="tech-badges">
-                {proj.technologies.map((tech) => (
-                  <span key={tech} className="tech-badge">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <span className="open-link-hint">Open project details</span>
+              <span className="project-folder-icon">
+                <FolderIcon variant="projects" size={34} />
+              </span>
+              <span className="project-folder-copy">
+                <strong className="project-card-name">{project.name}</strong>
+                <span className="project-folder-category">{project.category}</span>
+                <span className="project-card-desc">{project.overview}</span>
+              </span>
+              <span className="project-folder-open">Open folder <span aria-hidden="true">↗</span></span>
             </button>
           ))}
         </div>
       )}
+
+      <div className="projects-search-footer">
+        <label htmlFor="project-library-search">Search project folders</label>
+        <input
+          id="project-library-search"
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search by project, category or technology…"
+          autoComplete="off"
+        />
+        {query && (
+          <button type="button" className="projects-clear-search" onClick={() => setQuery('')}>
+            Clear
+          </button>
+        )}
+      </div>
     </div>
   );
 };
 
 export const ProjectDetailView: React.FC<{ project: ProjectItem }> = ({ project }) => {
   const { openSection } = useWindowManager();
+  const sourceLinks = [
+    ...(project.repoUrl ? [{ label: 'Main repository', url: project.repoUrl }] : []),
+    ...(project.relatedRepoUrls ?? []),
+  ];
 
   return (
-    <div className="section-doc">
+    <div className="section-doc project-detail-view">
       <div className="project-detail-hero">
         <div className="project-detail-title-row">
           <FolderIcon variant="projects" size={40} />
@@ -216,26 +232,22 @@ export const ProjectDetailView: React.FC<{ project: ProjectItem }> = ({ project 
           </div>
         </div>
         <div className="action-row">
-          {project.repoUrl ? (
-            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
-              GitHub Repository
+          {sourceLinks.map((source) => (
+            <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              {source.label}
             </a>
-          ) : (
-            <span className="pending-pill">GitHub repository URL pending</span>
-          )}
-          {project.demoUrl ? (
+          ))}
+          {project.demoUrl && (
             <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
               Live Demo
             </a>
-          ) : (
-            <span className="pending-pill">Live demo URL not supplied</span>
           )}
         </div>
       </div>
 
       <div className="doc-grid-2">
         <article className="info-panel">
-          <h4>Overview</h4>
+          <h4>Project Overview</h4>
           <p>{project.overview}</p>
         </article>
         <article className="info-panel">
@@ -243,7 +255,7 @@ export const ProjectDetailView: React.FC<{ project: ProjectItem }> = ({ project 
           <p>{project.roleAndContribution}</p>
         </article>
         <article className="info-panel">
-          <h4>Problem Statement</h4>
+          <h4>Problem</h4>
           <p>{project.problemStatement}</p>
         </article>
         <article className="info-panel">
@@ -253,18 +265,16 @@ export const ProjectDetailView: React.FC<{ project: ProjectItem }> = ({ project 
       </div>
 
       <article className="info-panel">
-        <h4>Technologies Used</h4>
+        <h4>Technology Stack</h4>
         <div className="tech-badges">
-          {project.technologies.map((t) => (
-            <span key={t} className="tech-badge">
-              {t}
-            </span>
+          {project.technologies.map((technology) => (
+            <span key={technology} className="tech-badge">{technology}</span>
           ))}
         </div>
       </article>
 
       <article className="info-panel">
-        <h4>Architecture &amp; Workflow Diagram</h4>
+        <h4>System Workflow</h4>
         <div className="arch-diagram-canvas" role="img" aria-label={`${project.name} workflow diagram`}>
           {project.architectureSteps.map((step, index) => (
             <React.Fragment key={step.label}>
@@ -283,22 +293,15 @@ export const ProjectDetailView: React.FC<{ project: ProjectItem }> = ({ project 
         </div>
       </article>
 
-      <div className="doc-grid-2">
-        <article className="info-panel">
-          <h4>Project Screenshots</h4>
-          <p className="muted-note">{project.screenshotsStatus}</p>
-        </article>
-        <article className="info-panel">
-          <h4>Challenges &amp; Outcomes</h4>
-          <p className="muted-note">
-            {project.challengesAndOutcomes || 'Verified challenges and measurable outcomes are pending documentation.'}
-          </p>
-        </article>
-      </div>
+      <article className="info-panel">
+        <h4>Evidence, Challenges &amp; Outcomes</h4>
+        <p>{project.challengesAndOutcomes || 'No additional outcome or benchmark is documented in the public repository.'}</p>
+        <p className="muted-note project-evidence-note">{project.screenshotsStatus}</p>
+      </article>
 
       <div className="detail-footer-nav">
         <button type="button" className="btn-secondary" onClick={() => openSection('Projects')}>
-          Back to Projects
+          Back to Project Library
         </button>
       </div>
     </div>
