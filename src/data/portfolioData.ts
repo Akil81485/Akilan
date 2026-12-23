@@ -1,4 +1,4 @@
-export type SectionId = 'About' | 'Work' | 'Projects' | 'Skills' | 'Contact' | 'Social Media';
+export type SectionId = 'ThisPC' | 'About' | 'Work' | 'Projects' | 'Skills' | 'Research' | 'Certifications' | 'Resume' | 'Contact' | 'RecycleBin' | 'Social Media';
 
 export interface SocialLink {
   id: string;
@@ -586,7 +586,6 @@ export const PROJECTS: ProjectItem[] = [
     screenshotsStatus: 'Repository contains a Python script, Jupyter notebook and sample digit images.',
     challengesAndOutcomes: 'The repository name includes 99.685; this number is not presented as an independently verified benchmark.',
   },
-,
   {
     id: 'medifin-connect',
     name: 'MediFin Connect — Health & Financial Access Platform',
@@ -708,4 +707,28 @@ export const PRIMARY_DESKTOP_SECTIONS: { id: Exclude<SectionId, 'Social Media'>;
   { id: 'Projects', label: 'Projects' },
   { id: 'Skills', label: 'Skills' },
   { id: 'Contact', label: 'Contact' },
+];
+
+export interface DesktopShortcutItem {
+  id: string;
+  label: string;
+  iconKind: 'this-pc' | 'about' | 'work' | 'skills' | 'projects' | 'research' | 'certifications' | 'github' | 'linkedin' | 'resume' | 'contact' | 'recycle-bin';
+  actionType: 'window' | 'external';
+  sectionId?: SectionId;
+  href?: string;
+}
+
+export const DESKTOP_SHORTCUTS: DesktopShortcutItem[] = [
+  { id: 'this-pc', label: 'This PC', iconKind: 'this-pc', actionType: 'window', sectionId: 'ThisPC' },
+  { id: 'about', label: 'About Me', iconKind: 'about', actionType: 'window', sectionId: 'About' },
+  { id: 'work', label: 'My Experience', iconKind: 'work', actionType: 'window', sectionId: 'Work' },
+  { id: 'skills', label: 'Skills & Technologies', iconKind: 'skills', actionType: 'window', sectionId: 'Skills' },
+  { id: 'projects', label: 'Projects', iconKind: 'projects', actionType: 'window', sectionId: 'Projects' },
+  { id: 'research', label: 'Research & Publications', iconKind: 'research', actionType: 'window', sectionId: 'Research' },
+  { id: 'certifications', label: 'Certifications', iconKind: 'certifications', actionType: 'window', sectionId: 'Certifications' },
+  { id: 'github', label: 'GitHub', iconKind: 'github', actionType: 'external', href: SOCIAL_LINKS.find((s) => s.id === 'github')?.url },
+  { id: 'linkedin', label: 'LinkedIn', iconKind: 'linkedin', actionType: 'external', href: SOCIAL_LINKS.find((s) => s.id === 'linkedin')?.url },
+  { id: 'resume', label: 'Resume', iconKind: 'resume', actionType: 'window', sectionId: 'Resume' },
+  { id: 'contact', label: 'Contact', iconKind: 'contact', actionType: 'window', sectionId: 'Contact' },
+  { id: 'recycle-bin', label: 'Recycle Bin', iconKind: 'recycle-bin', actionType: 'window', sectionId: 'RecycleBin' },
 ];

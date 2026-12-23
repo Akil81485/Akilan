@@ -1,129 +1,44 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { useWindowManager } from '../context/WindowManager';
-import { PROFILE, PRIMARY_DESKTOP_SECTIONS, SectionId } from '../data/portfolioData';
-import { FolderIcon } from './WinIcons';
+import { PROFILE, PROJECTS, SOCIAL_LINKS, SectionId } from '../data/portfolioData';
+import { FolderIcon, ThisPCIcon, WinStartIcon } from './WinIcons';
 
 export const StartMenu: React.FC = () => {
-  const { startMenuOpen, setStartMenuOpen, setSearchOpen, openSection, recentSections } = useWindowManager();
-  const menuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!startMenuOpen) return;
-    const handleOutside = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setStartMenuOpen(false);
-      }
-    };
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setStartMenuOpen(false);
-    };
-    document.addEventListener('mousedown', handleOutside);
-    document.addEventListener('keydown', handleEsc);
-    return () => {
-      document.removeEventListener('mousedown', handleOutside);
-      document.removeEventListener('keydown', handleEsc);
-    };
-  }, [startMenuOpen, setStartMenuOpen]);
-
+  const { startMenuOpen, setStartMenuOpen, setSearchOpen, openSection, openAppWindow, recentSections, setPowerState } = useWindowManager();
   if (!startMenuOpen) return null;
-
-  const pinned: { id: SectionId; label: string; variant: 'about' | 'work' | 'projects' | 'skills' | 'contact' | 'plain' }[] = [
-    ...PRIMARY_DESKTOP_SECTIONS.map((s) => ({
-      id: s.id as SectionId,
-      label: s.label,
-      variant: s.id.toLowerCase() as 'about' | 'work' | 'projects' | 'skills' | 'contact',
-    })),
-    { id: 'Social Media', label: 'Social Media', variant: 'plain' },
+  const closeAnd = (fn: () => void) => { setStartMenuOpen(false); fn(); };
+  const pinnedApps = [
+    { id: 'about', label: 'About Me', icon: <FolderIcon variant="about" size={28} />, action: () => openSection('About') },
+    { id: 'work', label: 'Experience', icon: <FolderIcon variant="work" size={28} />, action: () => openSection('Work') },
+    { id: 'projects', label: 'Projects', icon: <FolderIcon variant="projects" size={28} />, action: () => openSection('Projects') },
+    { id: 'research', label: 'Research', icon: <FolderIcon variant="plain" size={28} />, action: () => openSection('Research') },
+    { id: 'certs', label: 'Certifications', icon: <FolderIcon variant="skills" size={28} />, action: () => openSection('Certifications') },
+    { id: 'skills', label: 'Skills', icon: <FolderIcon variant="skills" size={28} />, action: () => openSection('Skills') },
+    { id: 'resume', label: 'Resume', icon: <FolderIcon variant="work" size={28} />, action: () => openSection('Resume') },
+    { id: 'contact', label: 'Contact', icon: <FolderIcon variant="contact" size={28} />, action: () => openSection('Contact') },
+    { id: 'thispc', label: 'This PC', icon: <ThisPCIcon size={28} />, action: () => openSection('ThisPC') },
+    { id: 'github', label: 'GitHub', icon: <FolderIcon variant="social" size={28} />, action: () => window.open((SOCIAL_LINKS.find((s)=>s.id==='github')?.url||'https://github.com/Akil81485'), '_blank', 'noopener,noreferrer') },
+    { id: 'linkedin', label: 'LinkedIn', icon: <FolderIcon variant="contact" size={28} />, action: () => window.open((SOCIAL_LINKS.find((s)=>s.id==='linkedin')?.url||'https://linkedin.com'), '_blank', 'noopener,noreferrer') },
+    { id: 'settings', label: 'Settings', icon: <WinStartIcon size={26} />, action: () => openAppWindow('settings') },
   ];
-
+  const featuredProject = PROJECTS[0];
+  const secondaryProject = PROJECTS[1];
+  const recommendedItems = [
+    { id: 'rec-p0', title: featuredProject.name, subtitle: `${featuredProject.category} • Featured Project`, icon: <FolderIcon variant="projects" size={22} />, action: () => openSection('Projects') },
+    { id: 'rec-res', title: 'Research & Publications', subtitle: 'Papers, Systems & Technical Reports', icon: <FolderIcon variant="plain" size={22} />, action: () => openSection('Research') },
+    { id: 'rec-cv', title: 'Akilan_K_Resume.pdf', subtitle: 'PDF • B.E. CSE (MIT, Anna University)', icon: <FolderIcon variant="work" size={22} />, action: () => openSection('Resume') },
+    { id: 'rec-cert', title: 'Certifications & Badges', subtitle: 'Cloud, AI & Security Credentials', icon: <FolderIcon variant="skills" size={22} />, action: () => openSection('Certifications') },
+    ...(secondaryProject ? [{ id: 'rec-p1', title: secondaryProject.name, subtitle: `${secondaryProject.category} • Portfolio App`, icon: <FolderIcon variant="projects" size={22} />, action: () => openSection('Projects') }] : []),
+    ...recentSections.slice(0, 1).map((sec: SectionId) => ({ id: `rec-${sec}`, title: sec, subtitle: 'Recently opened section', icon: <ThisPCIcon size={22} />, action: () => openSection(sec) })),
+  ].slice(0, 6);
   return (
-    <div
-      ref={menuRef}
-      className="win-start-menu"
-      role="dialog"
-      aria-label="Start Menu"
-      onClick={(e) => e.stopPropagation()}
-    >
-      <button
-        type="button"
-        className="start-search-trigger"
-        onClick={() => {
-          setStartMenuOpen(false);
-          setSearchOpen(true);
-        }}
-      >
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M11 11l3.2 3.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-        <span>Search sections, projects, and technologies…</span>
-      </button>
-
-      <div className="start-section-head">
-        <span>Pinned</span>
-      </div>
-      <div className="start-pinned-grid">
-        {pinned.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className="start-tile"
-            onClick={() => openSection(item.id)}
-          >
-            <FolderIcon variant={item.variant} size={32} />
-            <span>{item.label}</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="start-section-head">
-        <span>Recently Opened</span>
-      </div>
-      <div className="start-recent-list">
-        {recentSections.map((sec) => (
-          <button
-            key={sec}
-            type="button"
-            className="start-recent-item"
-            onClick={() => openSection(sec)}
-          >
-            <FolderIcon
-              variant={
-                sec === 'Social Media'
-                  ? 'plain'
-                  : (sec.toLowerCase() as 'about' | 'work' | 'projects' | 'skills' | 'contact')
-              }
-              size={22}
-            />
-            <div>
-              <strong>{sec}</strong>
-              <span>Portfolio Section</span>
-            </div>
-          </button>
-        ))}
-      </div>
-
-      <div className="start-footer">
-        <div className="start-user">
-          <img
-            src={`${import.meta.env.BASE_URL}assets/akilan-photo.webp`}
-            alt={PROFILE.name}
-            width={28}
-            height={28}
-            className="start-avatar"
-          />
-          <span>{PROFILE.name}</span>
-        </div>
-        <button
-          type="button"
-          className="start-power-btn"
-          title="Close Start Menu"
-          aria-label="Close Start Menu"
-          onClick={() => setStartMenuOpen(false)}
-        >
-          ⏻
-        </button>
-      </div>
+    <div className="start-menu" role="dialog" aria-label="Start Menu" onClick={(e) => e.stopPropagation()}>
+      <div className="start-search-bar"><span>&#x1F50D;</span><button type="button" className="start-search-trigger" onClick={() => { setStartMenuOpen(false); setSearchOpen(true); }}>Search apps, projects, skills, and research...</button></div>
+      <div className="start-section-header"><span>Pinned</span><button type="button" className="start-all-btn" onClick={() => closeAnd(() => openSection('ThisPC'))}>All apps &rsaquo;</button></div>
+      <div className="start-pinned-grid">{pinnedApps.map((app) => (<button key={app.id} type="button" className="start-pinned-item" onClick={() => closeAnd(app.action)}><span className="start-pinned-icon">{app.icon}</span><span className="start-pinned-label">{app.label}</span></button>))}</div>
+      <div className="start-section-header"><span>Recommended</span><button type="button" className="start-all-btn" onClick={() => closeAnd(() => openSection('Projects'))}>More &rsaquo;</button></div>
+      <div className="start-recommended-grid">{recommendedItems.map((item) => (<button key={item.id} type="button" className="start-recent-item" onClick={() => closeAnd(item.action)}><span className="start-recent-icon">{item.icon}</span><span className="start-recent-meta"><span className="start-recent-title">{item.title}</span><span className="start-recent-sub">{item.subtitle}</span></span></button>))}</div>
+      <div className="start-footer"><button type="button" className="start-user-btn" onClick={() => closeAnd(() => openSection('About'))}><span className="start-user-avatar">AK</span><span>{PROFILE.name}</span></button><button type="button" className="start-power-btn" title="Lock Screen" aria-label="Lock Screen" onClick={() => { setStartMenuOpen(false); setPowerState('locked'); }}>&#x23FB;</button></div>
     </div>
   );
 };

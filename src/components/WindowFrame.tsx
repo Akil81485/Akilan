@@ -9,7 +9,7 @@ interface WindowFrameProps {
 }
 
 export const WindowFrame: React.FC<WindowFrameProps> = ({ win, icon, children, variant = 'app' }) => {
-  const { activeWindowId, focusWindow, closeWindow, minimizeWindow, toggleMaximizeWindow, moveWindow } =
+  const { activeWindowId, focusWindow, closeWindow, minimizeWindow, toggleMaximizeWindow, moveWindow, resizeWindow } =
     useWindowManager();
   const [dragging, setDragging] = useState(false);
   const dragOrigin = useRef<{ startX: number; startY: number; winX: number; winY: number } | null>(null);
@@ -43,6 +43,7 @@ export const WindowFrame: React.FC<WindowFrameProps> = ({ win, icon, children, v
     moveWindow(win.id, nextX, nextY);
   };
 
+  const startResize = (dir: string, e: React.PointerEvent) => { e.stopPropagation(); const sx = e.clientX, sy = e.clientY, sw = win.width, sh = win.height; const onM = (ev: PointerEvent) => { const nw = dir.includes('e') ? Math.max(320, sw + ev.clientX - sx) : sw; const nh = dir.includes('s') ? Math.max(220, sh + ev.clientY - sy) : sh; resizeWindow(win.id, nw, nh); }; const onU = () => { window.removeEventListener('pointermove', onM); window.removeEventListener('pointerup', onU); }; window.addEventListener('pointermove', onM); window.addEventListener('pointerup', onU); };
   const handlePointerUp = () => {
     setDragging(false);
     dragOrigin.current = null;
@@ -154,6 +155,7 @@ export const WindowFrame: React.FC<WindowFrameProps> = ({ win, icon, children, v
         </div>
       </header>
       <div className="win-body">{children}</div>
-    </section>
+    {!win.isMaximized&&<><div className="win-resize win-resize-e" onPointerDown={e=>startResize("e",e)}/><div className="win-resize win-resize-s" onPointerDown={e=>startResize("s",e)}/><div className="win-resize win-resize-se" onPointerDown={e=>startResize("se",e)}/></>}
+</section>
   );
 };

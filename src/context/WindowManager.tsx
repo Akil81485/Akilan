@@ -10,7 +10,7 @@ export type WindowKind =
   | 'contact'
   | 'project-detail'
   | 'browser'
-  | 'vscode';
+  | 'vscode' | 'research' | 'certifications' | 'resume' | 'recycle-bin' | 'settings';
 
 export interface AppWindow {
   id: string;
@@ -35,13 +35,13 @@ export type ExplorerFolder =
   | 'Downloads'
   | 'Documents'
   | 'This PC'
-  | 'Network';
+  | 'Network' | 'Home' | 'Downloads' | 'Research';
 
 interface WindowManagerContextValue {
   windows: AppWindow[];
   activeWindowId: string | null;
-  selectedDesktopIcon: Exclude<SectionId, 'Social Media'> | null;
-  setSelectedDesktopIcon: (id: Exclude<SectionId, 'Social Media'> | null) => void;
+  selectedDesktopIcon: string | null;
+  setSelectedDesktopIcon: (id: string | null) => void;
   explorerFolder: ExplorerFolder;
   explorerHistory: ExplorerFolder[];
   explorerHistoryIndex: number;
@@ -55,13 +55,29 @@ interface WindowManagerContextValue {
   refreshExplorer: () => void;
   openSection: (section: SectionId) => void;
   openProjectDetail: (projectId: string) => void;
-  openAppWindow: (kind: 'explorer' | 'browser' | 'vscode') => void;
+  openAppWindow: (kind: 'explorer' | 'browser' | 'vscode' | 'settings') => void;
   focusWindow: (id: string) => void;
   closeWindow: (id: string) => void;
   minimizeWindow: (id: string) => void;
   toggleMaximizeWindow: (id: string) => void;
   toggleTaskbarWindow: (id: string) => void;
   moveWindow: (id: string, x: number, y: number) => void;
+  resizeWindow: (id: string, width: number, height: number, x?: number, y?: number) => void;
+  notificationCenterOpen: boolean;
+  toggleNotificationCenter: () => void;
+  notifications: { id: string; title: string; message: string; time: string }[];
+  addNotification: (title: string, message: string) => void;
+  clearNotifications: () => void;
+  iconSize: "large" | "medium" | "small";
+  setIconSize: (s: "large" | "medium" | "small") => void;
+  showDesktopIcons: boolean;
+  setShowDesktopIcons: (v: boolean) => void;
+  wallpaperAccent: "electric-blue" | "lime-cyan" | "midnight";
+  setWallpaperAccent: (a: "electric-blue" | "lime-cyan" | "midnight") => void;
+  powerState: "active" | "locked" | "sleep";
+  setPowerState: (p: "active" | "locked" | "sleep") => void;
+  desktopRefreshKey: number;
+  refreshDesktop: () => void;
   startMenuOpen: boolean;
   setStartMenuOpen: React.Dispatch<React.SetStateAction<boolean>>;
   searchOpen: boolean;
@@ -112,7 +128,7 @@ export const WindowManagerProvider: React.FC<{ children: React.ReactNode }> = ({
   });
   const topZRef = useRef(11);
   const [activeWindowId, setActiveWindowId] = useState<string | null>('explorer');
-  const [selectedDesktopIcon, setSelectedDesktopIcon] = useState<Exclude<SectionId, 'Social Media'> | null>(null);
+  const [selectedDesktopIcon, setSelectedDesktopIcon] = useState<string | null>(null);
 
   const [explorerHistory, setExplorerHistory] = useState<ExplorerFolder[]>(['Social Media']);
   const [explorerHistoryIndex, setExplorerHistoryIndex] = useState(0);
@@ -120,6 +136,13 @@ export const WindowManagerProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const [startMenuOpen, setStartMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [notificationCenterOpen, setNotificationCenterOpen] = useState(false);
+  const [notifications, setNotifications] = useState([{ id: 'n1', title: 'AKILAN OS Ready', message: 'Double-click any desktop icon or open Start to explore.', time: 'Just now' }]);
+  const [iconSize, setIconSize] = useState<'large'|'medium'|'small'>('medium');
+  const [showDesktopIcons, setShowDesktopIcons] = useState(true);
+  const [wallpaperAccent, setWallpaperAccent] = useState<'electric-blue'|'lime-cyan'|'midnight'>('electric-blue');
+  const [powerState, setPowerState] = useState<'active'|'locked'|'sleep'>('active');
+  const [desktopRefreshKey, setDesktopRefreshKey] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [recentSections, setRecentSections] = useState<SectionId[]>(['Social Media']);
 
@@ -132,7 +155,13 @@ export const WindowManagerProvider: React.FC<{ children: React.ReactNode }> = ({
   const closeTransientMenus = useCallback(() => {
     setStartMenuOpen(false);
     setSearchOpen(false);
+    setNotificationCenterOpen(false);
   }, []);
+  const toggleNotificationCenter = useCallback(() => { setStartMenuOpen(false); setSearchOpen(false); setNotificationCenterOpen(p => !p); }, []);
+  const addNotification = useCallback((title: string, message: string) => setNotifications(p => [{ id: Date.now()+'', title, message, time: 'Just now' }, ...p.slice(0, 7)]), []);
+  const clearNotifications = useCallback(() => setNotifications([]), []);
+  const refreshDesktop = useCallback(() => setDesktopRefreshKey(k => k + 1), []);
+  const resizeWindow = useCallback((id: string, width: number, height: number, x?: number, y?: number) => setWindows(p => p.map(w => w.id === id ? { ...w, width: Math.max(360, width), height: Math.max(260, height), x: x !== undefined ? x : w.x, y: y !== undefined ? y : w.y } : w)), []);
 
   const focusWindow = useCallback((id: string) => {
     const nextZ = ++topZRef.current;
@@ -250,13 +279,7 @@ export const WindowManagerProvider: React.FC<{ children: React.ReactNode }> = ({
         return;
       }
       setSelectedDesktopIcon(section);
-      const kindMap: Record<Exclude<SectionId, 'Social Media'>, { kind: WindowKind; title: string }> = {
-        About: { kind: 'about', title: 'About — Akilan K.' },
-        Work: { kind: 'work', title: 'Work Experience' },
-        Projects: { kind: 'projects', title: 'Projects — Portfolio Explorer' },
-        Skills: { kind: 'skills', title: 'Skills & Tech Stack' },
-        Contact: { kind: 'contact', title: 'Contact — Akilan K.' },
-      };
+      const kindMap: Record<Exclude<SectionId,'Social Media'>,{kind:WindowKind;title:string}> = { ThisPC: { kind: 'explorer', title: 'This PC — File Explorer' }, About: { kind: 'about', title: 'About Me — Akilan K.' }, Work: { kind: 'work', title: 'My Experience — Akilan K.' }, Projects: { kind: 'projects', title: 'Projects — Portfolio Explorer' }, Skills: { kind: 'skills', title: 'Skills & Technologies' }, Research: { kind: 'research', title: 'Research & Publications' }, Certifications: { kind: 'certifications', title: 'Certifications & Credentials' }, Resume: { kind: 'resume', title: 'Resume — Akilan K.' }, Contact: { kind: 'contact', title: 'Contact — Akilan K.' }, RecycleBin: { kind: 'recycle-bin', title: 'Recycle Bin' } };
       const meta = kindMap[section];
       openOrFocusKind(section.toLowerCase(), meta.kind, meta.title);
     },
@@ -273,7 +296,7 @@ export const WindowManagerProvider: React.FC<{ children: React.ReactNode }> = ({
   );
 
   const openAppWindow = useCallback(
-    (kind: 'explorer' | 'browser' | 'vscode') => {
+    (kind: 'explorer' | 'browser' | 'vscode' | 'settings') => {
       if (kind === 'explorer') {
         openOrFocusKind('explorer', 'explorer', explorerFolder);
       } else if (kind === 'browser') {
@@ -367,7 +390,7 @@ export const WindowManagerProvider: React.FC<{ children: React.ReactNode }> = ({
       searchQuery,
       setSearchQuery,
       recentSections,
-      closeTransientMenus,
+      closeTransientMenus,resizeWindow,notificationCenterOpen,toggleNotificationCenter,notifications,addNotification,clearNotifications,iconSize,setIconSize,showDesktopIcons,setShowDesktopIcons,wallpaperAccent,setWallpaperAccent,powerState,setPowerState,desktopRefreshKey,refreshDesktop,
     }),
     [
       windows,

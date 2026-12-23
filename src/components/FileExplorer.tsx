@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ExplorerFolder, useWindowManager } from '../context/WindowManager';
 import { PRIMARY_DESKTOP_SECTIONS, PROJECTS, SOCIAL_LINKS, SectionId } from '../data/portfolioData';
 import { AboutView, ContactView, ProjectsListView, SkillsView, WorkView } from './SectionViews';
+import { ResearchView } from './NewViews';
 import { FolderIcon, SocialBrandIcon, ThisPCIcon } from './WinIcons';
 
 export const FileExplorerContent: React.FC = () => {
@@ -30,7 +31,7 @@ export const FileExplorerContent: React.FC = () => {
       explorerFolder === 'Downloads' ||
       explorerFolder === 'Documents' ||
       explorerFolder === 'Network' ||
-      explorerFolder === 'Quick Access'
+      explorerFolder === 'Home' || explorerFolder === 'Quick Access'
     ) {
       return ['This PC', explorerFolder];
     }
@@ -61,10 +62,14 @@ export const FileExplorerContent: React.FC = () => {
     switch (explorerFolder) {
       case 'Social Media':
         return `${filteredSocials.length} item${filteredSocials.length === 1 ? '' : 's'}`;
+      case 'Research':
+        return 'Research items';
       case 'Projects':
         return `${PROJECTS.length} projects`;
       case 'Portfolio':
       case 'This PC':
+      case 'Home':
+      case 'Home':
       case 'Quick Access':
         return `${portfolioFolders.length} folders`;
       case 'Desktop':
@@ -213,7 +218,7 @@ export const FileExplorerContent: React.FC = () => {
         {explorerFolder !== 'Social Media' &&
           explorerFolder !== 'Portfolio' &&
           explorerFolder !== 'This PC' &&
-          explorerFolder !== 'Quick Access' &&
+          explorerFolder !== 'Home' && explorerFolder !== 'Quick Access' &&
           explorerFolder !== 'Desktop' &&
           explorerFolder !== 'Downloads' &&
           explorerFolder !== 'Documents' &&
@@ -234,14 +239,14 @@ export const FileExplorerContent: React.FC = () => {
           <div className="fe-side-group">
             <button
               type="button"
-              className={`fe-side-item ${explorerFolder === 'Quick Access' ? 'is-selected' : ''}`}
+              className={`fe-side-item ${explorerFolder === 'Home' || explorerFolder === 'Quick Access' ? 'is-selected' : ''}`}
               onClick={() => {
                 setFilterText('');
-                navigateExplorer('Quick Access');
+                navigateExplorer('Home');
               }}
             >
               <span className="fe-side-star" aria-hidden="true">★</span>
-              <span>Quick Access</span>
+              <span>Home</span>
             </button>
             <button
               type="button"
@@ -275,6 +280,28 @@ export const FileExplorerContent: React.FC = () => {
             >
               <span className="fe-side-glyph" aria-hidden="true">📄</span>
               <span>Documents</span>
+            </button>
+            <button
+              type="button"
+              className={`fe-side-item is-indented ${explorerFolder === 'Projects' ? 'is-selected' : ''}`}
+              onClick={() => {
+                setFilterText('');
+                navigateExplorer('Projects');
+              }}
+            >
+              <FolderIcon variant="projects" size={16} />
+              <span>Projects</span>
+            </button>
+            <button
+              type="button"
+              className={`fe-side-item is-indented ${explorerFolder === 'Research' ? 'is-selected' : ''}`}
+              onClick={() => {
+                setFilterText('');
+                navigateExplorer('Research');
+              }}
+            >
+              <FolderIcon variant="plain" size={16} />
+              <span>Research</span>
             </button>
           </div>
 
@@ -369,11 +396,12 @@ export const FileExplorerContent: React.FC = () => {
 
           {explorerFolder === 'About' && <AboutView />}
           {explorerFolder === 'Work' && <WorkView />}
-          {explorerFolder === 'Projects' && <ProjectsListView filterText={filterText} />}
+          {explorerFolder === 'Projects' && <ProjectsListView />}
           {explorerFolder === 'Skills' && <SkillsView />}
           {explorerFolder === 'Contact' && <ContactView />}
+          {explorerFolder === 'Research' && <ResearchView />}
 
-          {(explorerFolder === 'Portfolio' || explorerFolder === 'This PC' || explorerFolder === 'Quick Access') && (
+          {(explorerFolder === 'Portfolio' || explorerFolder === 'This PC' || explorerFolder === 'Quick Access' || explorerFolder === 'Home') && (
             <div className="folder-grid">
               {portfolioFolders.map((item) => (
                 <button

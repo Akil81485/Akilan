@@ -40,6 +40,10 @@ export const Taskbar: React.FC = () => {
     openAppWindow,
     toggleTaskbarWindow,
     focusWindow,
+    notificationCenterOpen,
+    toggleNotificationCenter,
+    notifications,
+    clearNotifications,
   } = useWindowManager();
 
   const explorerWin = windows.find((w) => w.id === 'explorer');
@@ -191,7 +195,18 @@ export const Taskbar: React.FC = () => {
           </svg>
         </span>
         <TaskbarClock />
+        <button type="button" className={`tray-notif-btn ${notificationCenterOpen ? 'is-active' : ''}`} aria-label="Notification Centre" aria-expanded={notificationCenterOpen} title="Notifications" onClick={(e) => { e.stopPropagation(); toggleNotificationCenter(); }}>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2a4 4 0 0 0-4 4v2.7L2.8 11a.7.7 0 0 0 .6 1h9.2a.7.7 0 0 0 .6-1L12 8.7V6a4 4 0 0 0-4-4Z" stroke="currentColor" strokeWidth="1.3"/><path d="M6.5 13a1.5 1.5 0 0 0 3 0" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/></svg>
+          {notifications.length > 0 && <span className="tray-notif-badge">{notifications.length}</span>}
+        </button>
       </div>
+      {notificationCenterOpen && (
+        <div className="win-notification-center" role="dialog" aria-label="Notification Centre" onClick={(e) => e.stopPropagation()}>
+          <div className="notif-header"><span>Notifications</span>{notifications.length > 0 && <button type="button" className="notif-clear-btn" onClick={clearNotifications}>Clear all</button>}</div>
+          <div className="notif-list">{notifications.length === 0 ? <div className="notif-empty">No new notifications</div> : notifications.map((n) => (<div key={n.id} className="notif-item"><div className="notif-item-top"><strong>{n.title}</strong><span>{n.time}</span></div><p>{n.message}</p></div>))}</div>
+          <div className="notif-footer"><button type="button" className="notif-action-btn" onClick={() => openAppWindow('settings')}>Personalize OS</button></div>
+        </div>
+      )}
     </footer>
   );
 };
