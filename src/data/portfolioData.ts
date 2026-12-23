@@ -244,59 +244,68 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'programming',
     title: 'Programming Languages',
     items: [
-      { name: 'Python', context: 'Applied in YouTube Audio Master & ATS Analyzer', verified: true },
-      { name: 'Additional languages', context: 'Pending confirmation (e.g., JS/TS, Bash, SQL)', verified: false },
+      { name: 'Python', context: 'Application development, automation and AI/ML workflows', verified: true },
+      { name: 'C / C++', context: 'Programming fundamentals and problem solving', verified: true },
+      { name: 'SQL', context: 'Relational data querying and application data workflows', verified: true },
     ],
   },
   {
     id: 'frontend',
     title: 'Frontend Development',
     items: [
-      { name: 'Streamlit', context: 'Interactive web UI for ATS – Job Skill Gap Analyzer', verified: true },
-      { name: 'HTML & CSS', context: 'Web interface structure & styling', verified: true },
+      { name: 'HTML & CSS', context: 'Web interface structure and styling', verified: true },
+      { name: 'React & TypeScript', context: 'Portfolio and web application development', verified: true },
+      { name: 'Streamlit', context: 'Interactive data and AI application interfaces', verified: true },
     ],
   },
   {
     id: 'backend',
     title: 'Backend Development',
     items: [
-      { name: 'Flask', context: 'Backend web service for YouTube Audio Master', verified: true },
+      { name: 'Flask', context: 'Python web application and API development', verified: true },
+      { name: 'Node.js', context: 'Backend and automation workflows', verified: true },
     ],
   },
   {
     id: 'databases',
     title: 'Databases',
     items: [
-      { name: 'SQL / NoSQL Stack', context: 'Confirmed database engines pending specification', verified: false },
+      { name: 'SQL', context: 'Relational database querying', verified: true },
+      { name: 'PostgreSQL', context: 'Relational database experience', verified: true },
     ],
   },
   {
     id: 'cloud',
     title: 'Cloud Platforms',
     items: [
-      { name: 'Cloud Technologies', context: 'Core focus area (specific providers pending)', verified: true },
+      { name: 'AWS', context: 'Lambda, S3 and EC2', verified: true },
+      { name: 'Microsoft Azure', context: 'Cloud platform and services', verified: true },
     ],
   },
   {
     id: 'devops',
     title: 'DevOps and Infrastructure',
     items: [
-      { name: 'DevOps & Scalable Systems', context: 'Core engineering focus (CI/CD & container stack pending)', verified: true },
+      { name: 'Docker & Kubernetes', context: 'Containerization and orchestration', verified: true },
+      { name: 'GitHub Actions', context: 'CI/CD automation', verified: true },
+      { name: 'Linux', context: 'Development and deployment environments', verified: true },
     ],
   },
   {
     id: 'aiml',
     title: 'AI and Machine Learning',
     items: [
-      { name: 'AI / ML Engineering', context: 'Applied in AI Clinical Experience Transfer Agent & ATS Analyzer', verified: true },
+      { name: 'TensorFlow & PyTorch', context: 'Deep learning model development', verified: true },
+      { name: 'Scikit-learn', context: 'Machine learning workflows', verified: true },
+      { name: 'CNN, NLP & Transformers', context: 'Computer vision and language-model concepts', verified: true },
     ],
   },
   {
     id: 'tools',
     title: 'Development Tools',
     items: [
-      { name: 'Git & GitHub', context: 'Source control & repository hosting (github.com/Akil81485)', verified: true },
-      { name: 'AAC / ALAC Audio Tooling', context: 'Media format processing in YouTube Audio Master', verified: true },
+      { name: 'Git & GitHub', context: 'Source control and repository workflows', verified: true },
+      { name: 'Automation', context: 'Engineering workflows and task automation', verified: true },
     ],
   },
 ];
