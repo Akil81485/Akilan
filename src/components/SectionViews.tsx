@@ -86,7 +86,7 @@ export const WorkView: React.FC = () => {
         <div>
           <h3 className="doc-title">Work &amp; Internship Experience</h3>
           <p className="doc-muted">
-            Structured record for verified professional experience and internships. No unverified employment details are fabricated.
+            Experience timeline aligned with the roles and dates shown on LinkedIn.
           </p>
         </div>
       </div>
@@ -149,7 +149,9 @@ export const ProjectsListView: React.FC<{ filterText?: string }> = ({ filterText
         (p) =>
           p.name.toLowerCase().includes(q) ||
           p.tagline.toLowerCase().includes(q) ||
-          p.technologies.some((t) => t.toLowerCase().includes(q)),
+          p.technologies.some((t) => t.toLowerCase().includes(q)) ||
+          p.category.toLowerCase().includes(q) ||
+          p.overview.toLowerCase().includes(q),
       )
     : PROJECTS;
 
@@ -158,7 +160,7 @@ export const ProjectsListView: React.FC<{ filterText?: string }> = ({ filterText
       <div className="section-header-bar">
         <div>
           <h3 className="doc-title">Projects</h3>
-          <p className="doc-muted">Select any project folder to inspect its overview, workflow diagram, and technical stack.</p>
+          <p className="doc-muted">A curated index of public GitHub projects. Open a folder to explore its problem, approach, architecture, stack and source code.</p>
         </div>
       </div>
 
@@ -166,7 +168,7 @@ export const ProjectsListView: React.FC<{ filterText?: string }> = ({ filterText
         <div className="empty-state">No projects match &ldquo;{filterText}&rdquo;.</div>
       ) : (
         <div className="projects-grid">
-          {filtered.map((proj) => (
+          {filtered.map((proj, index) => (
             <button
               key={proj.id}
               type="button"
@@ -174,12 +176,14 @@ export const ProjectsListView: React.FC<{ filterText?: string }> = ({ filterText
               onClick={() => openProjectDetail(proj.id)}
             >
               <div className="project-card-head">
+                <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
                 <FolderIcon variant="projects" size={38} />
                 <div className="project-card-titles">
                   <strong className="project-card-name">{proj.name}</strong>
                   <span className="project-card-tagline">{proj.tagline}</span>
                 </div>
               </div>
+              <span className="project-category">{proj.category}</span>
               <p className="project-card-desc">{proj.overview}</p>
               <div className="tech-badges">
                 {proj.technologies.map((tech) => (
@@ -206,6 +210,7 @@ export const ProjectDetailView: React.FC<{ project: ProjectItem }> = ({ project 
         <div className="project-detail-title-row">
           <FolderIcon variant="projects" size={40} />
           <div>
+            <span className="project-category">{project.category}</span>
             <h3 className="doc-title">{project.name}</h3>
             <p className="doc-subtitle">{project.tagline}</p>
           </div>
