@@ -17,7 +17,7 @@ export const AboutView: React.FC = () => {
     <div className="section-doc">
       <div className="about-hero">
         <img
-          src={`${import.meta.env.BASE_URL}assets/akilan-photo.webp`}
+          src={`${import.meta.env.BASE_URL}assets/Focused%20Laptop%20Workspace%20Portrait.png`}
           alt="Akilan K. working at his laptop"
           width={144}
           height={144}
@@ -342,7 +342,7 @@ export const ContactView: React.FC = () => {
           <h3 className="doc-title">Connect with Akilan K.</h3>
           <p className="doc-subtitle">{PROFILE.headline}</p>
           <p className="doc-paragraph">
-            Open to discussions around Cloud &amp; DevOps engineering, AI/ML projects, and software engineering opportunities.
+            Open to conversations about cloud, data, AI/ML, application security and software engineering opportunities.
           </p>
         </div>
         <div className="contact-cta-group">
