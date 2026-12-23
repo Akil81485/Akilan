@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useWindowManager } from '../context/WindowManager';
-import { PRIMARY_DESKTOP_SECTIONS, PROFILE, PROJECTS, SOCIAL_LINKS, SectionId } from '../data/portfolioData';
+import { PRIMARY_DESKTOP_SECTIONS, PROJECTS, SOCIAL_LINKS, SectionId } from '../data/portfolioData';
 import { BrowserAppView, VSCodeAppView } from './ExtraAppWindows';
 import { FileExplorerContent } from './FileExplorer';
 import { SearchOverlay } from './SearchOverlay';
@@ -21,7 +21,6 @@ export const DesktopShell: React.FC = () => {
   const {
     windows,
     activeWindowId,
-    selectedDesktopIcon,
     setSelectedDesktopIcon,
     openSection,
     openAppWindow,
@@ -200,7 +199,7 @@ export const DesktopShell: React.FC = () => {
               onClick={(e) => {
                 e.stopPropagation();
                 setSelectedShortcutId(shortcut.id);
-                if ('section' in shortcut && shortcut.section) setSelectedDesktopIcon(shortcut.section);
+                if ('section' in shortcut && shortcut.section) setSelectedDesktopIcon(shortcut.section as Exclude<SectionId, 'Social Media'>);
               }}
               onDoubleClick={(e) => {
                 e.stopPropagation();
@@ -217,6 +216,19 @@ export const DesktopShell: React.FC = () => {
               <span className="desktop-icon-label">{shortcut.label}</span>
             </button>
           ))}
+        </div>
+
+        {/* Original portrait remains part of the desktop wallpaper composition. */}
+        <div className="hero-portrait-wrap">
+          <img
+            src={`${import.meta.env.BASE_URL}assets/Focused%20Laptop%20Workspace%20Portrait.png`}
+            alt="Akilan K. working at his laptop"
+            width={800}
+            height={800}
+            fetchPriority="high"
+            decoding="async"
+            className="hero-portrait"
+          />
         </div>
 
         {/* Open Windows Layer */}
