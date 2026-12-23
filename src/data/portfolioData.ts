@@ -586,8 +586,7 @@ export const PROJECTS: ProjectItem[] = [
     screenshotsStatus: 'Repository contains a Python script, Jupyter notebook and sample digit images.',
     challengesAndOutcomes: 'The repository name includes 99.685; this number is not presented as an independently verified benchmark.',
   },
-];
-
+,
   {
     id: 'medifin-connect',
     name: 'MediFin Connect — Health & Financial Access Platform',
@@ -630,6 +629,8 @@ export const PROJECTS: ProjectItem[] = [
     screenshotsStatus: 'Repository contains categorized folders and setup documentation.',
     challengesAndOutcomes: 'A resource collection, not a standalone product or independently authored security framework.',
   },
+];
+
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'programming',
